@@ -7,7 +7,7 @@ I had some interest in learning the basics of web pages, middleware, and databas
 The basic idea was to allow a user to configure the Raspberry Pi's general purpose input/outputs (GPIO) and monitor/control them in real-time with a web interface.
 
 ## How it Works
-### The Database...
+### The Database
 There is a MySQL database called PiControllerInfo containing a table called GPIO on the Raspberry Pi. This table saves the configuration and current state of each GPIO through the following fields: 
 * id - corresponds to the actual pin number
 * name - a configurable alias for each GPIO
@@ -17,10 +17,10 @@ There is a MySQL database called PiControllerInfo containing a table called GPIO
 * isPulled - either 0 or 1 with 0 making the GPIO "float" and 1 making the GPIO be either pulled up or pulled down
 * pullType - either "Down" or "Up"; determines which internal resistor is used to keep the GPIO from floating
 
-### The Python Script...
+### The Python Script
 The database is accessed by both the middleware and a custom Python script. While the middleware is pretty straightforward, the Python script is a bit more tricky. The Python script is the software layer between the database and the "metal". Its job is to constantly update the GPIOs based on the configurations in the database and report the current state of the GPIOs back to the database.
 
-### The Middleware\API and AJAX...
+### The Middleware\API and AJAX
 Now for the middleware. The middleware is written in PHP, and its job is to respond to the AJAX HTTP requests being made by the client. 
 
 ### The Front End
